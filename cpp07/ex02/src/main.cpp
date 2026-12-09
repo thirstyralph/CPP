@@ -7,6 +7,12 @@ int	testAccess() {
 	Array <int> a(len);
 
 	try {
+		std::cout << a[0] << std::endl;
+	}
+	catch (std::out_of_range const&) {
+		std::cout << "access failed" << std::endl;
+	}
+	try {
 		std::cout << a[2] << std::endl;
 	}
 	catch (std::out_of_range const&) {
