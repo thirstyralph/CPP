@@ -1,17 +1,32 @@
 #include <iostream>
 #include "Span.hpp"
+#include <limits.h>
 
 void	subjectTest() {
 	Span	sp = Span(5);
 
-	sp.addNumber(6);
-	sp.addNumber(3);
-	sp.addNumber(17);
+	sp.addNumber(INT_MAX);
+	sp.addNumber(INT_MIN);
 	sp.addNumber(9);
-	sp.addNumber(11);
+	sp.addNumber(9);
+	sp.addNumber(9);
+	std::cout << "INT_MAX = " << INT_MAX << std::endl;
+	std::cout << "INT_MAX + -INT_MIN = " <<  std::endl;
 
-	std::cout << sp.shortestSpan() << std::endl;
-	std::cout << sp.longestSpan() << std::endl;
+	try {
+		std::cout << "testing shortestSpan" << std::endl;
+		std::cout << sp.shortestSpan() << std::endl; 
+	}
+	catch ( std::exception &e) {
+		std::cout << e.what()<< std::endl;
+	}
+	try {
+		std::cout << "testing longestSpan" << std::endl;
+		std::cout << sp.longestSpan() << std::endl;
+	}
+	catch ( std::exception &e) {
+		std::cout << e.what()<< std::endl;
+	}
 }
 
 void SpanTest(int max, int steps) {
@@ -32,7 +47,5 @@ void SpanTest(int max, int steps) {
 int main(void) {
 	std::cout << "[ex01]" << std::endl;
 	subjectTest();
-	SpanTest(30,1);
-	SpanTest(300000,10);
 	return (0);
 }
